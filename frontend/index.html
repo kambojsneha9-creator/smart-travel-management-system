@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#173f39">
+  <meta name="description"
+    content="Smart Travel Planner Using AI & ML - Academic final phase project integrating Hugging Face 10K dataset recommendations, Groq Generative AI, interactive Leaflet maps, Chart.js budget analytics, and personalized user dashboard.">
+  <title>Smart Travel Planner Using AI &amp; ML | Professional Travel Management</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Leaflet CSS for Interactive OpenStreetMap -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+  <!-- Chart.js for Budget Analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <!-- Application Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Application Logic -->
+  <script src="js/app.js" defer></script>
+  <!-- Immediate Theme Initialization (Default Light) -->
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem("stp_theme") || "light";
+      document.documentElement.setAttribute("data-theme", savedTheme);
+    })();
+  </script>
+</head>
+
+<body>
+  <!-- Navigation Header -->
+  <header class="navbar" id="site-navbar">
+    <a href="#home" class="brand" id="brand-link">
+      <span class="brand-icon">✈</span>
+      <span class="brand-text">
+        <strong>SMART TRAVEL</strong>
+        <small>PLANNER USING AI &amp; ML</small>
+      </span>
+    </a>
+
+    <nav class="nav-links" id="main-nav-links">
+      <a href="#home" class="nav-item active">Home</a>
+      <a href="#about" class="nav-item">About</a>
+    </nav>
+
+    <div class="nav-auth-controls" id="nav-auth-controls">
+      <!-- Injected dynamically via app.js (Login / User Dropdown) -->
+      <button class="nav-button auth-trigger-btn" id="open-auth-btn">Sign In / Register ↗</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="eyebrow"><span class="live-dot"></span> SMART TRAVEL PLATFORM</div>
+
+        <h1>Your next journey,<br>planned <span>smarter.</span></h1>
+
+        <p>
+          Discover curated destinations, organize day-by-day schedules, analyze realistic budgets with visual charts, and
+          manage saved travel blueprints tailored to your travel style.
+        </p>
+
+        <div class="hero-actions" id="hero-actions">
+          <button class="primary-link" id="hero-main-cta">Plan my journey <span>↗</span></button>
+          <a class="secondary-link" href="#public-preview-section" id="hero-explore-btn">Platform Features ↓</a>
+        </div>
+
+        <div class="hero-points">
+          <span>✓ Curated Destinations</span>
+          <span>✓ Interactive Leaflet Maps</span>
+          <span>✓ PDF Downloads</span>
+          <span>✓ AI Travel Assistant</span>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-label="Travel illustration">
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+        <div class="art-sun"></div>
+
+        <div class="travel-card">
+          <div class="travel-card-top">
+            <span>YOUR NEXT ADVENTURE</span>
+            <span class="art-star">✦</span>
+          </div>
+
+          <div class="landscape">
+            <div class="mountain mountain-back"></div>
+            <div class="mountain mountain-front"></div>
+            <div class="landscape-sun"></div>
+            <div class="landscape-path"></div>
+          </div>
+
+          <div class="travel-card-bottom">
+            <div>
+              <small>INTELLIGENT SYSTEM</small>
+              <strong>Intelligent &amp; Personalized.</strong>
+            </div>
+            <div class="compass">✧</div>
+          </div>
+        </div>
+
+        <div class="floating-note note-top">
+          <span class="float-icon">🌟</span>
+          <span><strong>Curated Places</strong><small>Tailored Recommendations</small></span>
+        </div>
+
+        <div class="floating-note note-bottom">
+          <span class="float-icon budget-icon">₹</span>
+          <span><strong>Budget Analytics</strong><small>Visual Expense Charts</small></span>
+        </div>
+      </div>
+
+      <div class="hero-decoration">TRAVEL · DISCOVER · REPEAT</div>
+    </section>
+
+    <!-- Public Showcase Section (Visible before login) -->
+    <section class="public-preview-section" id="public-preview-section">
+      <div class="section-intro">
+        <div class="eyebrow dark-eyebrow">INTELLIGENT TRAVEL MANAGEMENT PLATFORM</div>
+        <h2>Engineered for <span>Intelligent Journeys.</span></h2>
+        <p>A full-stack solution for modern travelers. Sign in or register to unlock comprehensive travel planning tools.</p>
+      </div>
+
+      <div class="public-features-grid">
+        <div class="public-feature-card">
+          <div class="pfc-icon">✨</div>
+          <h3>Smart Travel Matching</h3>
+          <p>Personalized destination matching and curated travel blueprints tailored to your schedule, preferences, and budget.</p>
+          <span class="pfc-badge">Requires Sign In 🔒</span>
+        </div>
+
+        <div class="public-feature-card">
+          <div class="pfc-icon">📊</div>
+          <h3>Visual Budget Analytics</h3>
+          <p>Interactive expense distribution donut charts and target-vs-estimated comparison bar charts powered by Chart.js.</p>
+          <span class="pfc-badge">Requires Sign In 🔒</span>
+        </div>
+
+        <div class="public-feature-card">
+          <div class="pfc-icon">🗺️</div>
+          <h3>Interactive Leaflet Maps</h3>
+          <p>Geospatial visualization of tourist spots, daily stop sequences, and spatial route overviews with OpenStreetMap.</p>
+          <span class="pfc-badge">Requires Sign In 🔒</span>
+        </div>
+
+        <div class="public-feature-card">
+          <div class="pfc-icon">📑</div>
+          <h3>Offline PDF Itineraries</h3>
+          <p>Instantly generate professional, downloadable PDF trip documents with day-by-day itineraries and budget summaries.</p>
+          <span class="pfc-badge">Requires Sign In 🔒</span>
+        </div>
+
+        <div class="public-feature-card">
+          <div class="pfc-icon">🎒</div>
+          <h3>AI Packing Assistant</h3>
+          <p>Automated, weather-tailored packing checklists with real-time completion tracking and custom item additions.</p>
+          <span class="pfc-badge">Requires Sign In 🔒</span>
+        </div>
+
+        <div class="public-feature-card">
+          <div class="pfc-icon">💬</div>
+          <h3>AI Travel Assistant</h3>
+          <p>Conversational assistant ready to answer local questions, recommend authentic eateries, and refine trip schedules.</p>
+          <span class="pfc-badge">Requires Sign In 🔒</span>
+        </div>
+      </div>
+
+      <!-- Public CTA Banner -->
+      <div class="public-cta-banner">
+        <div class="public-cta-content">
+          <div class="public-cta-tag">ACCESS CONTROL PROTECTED</div>
+          <h3>Ready to plan your next journey?</h3>
+          <p>Create an account or sign in to access your personalised dashboard, save custom itineraries, and use all AI travel tools.</p>
+          <div class="public-cta-buttons">
+            <button class="primary-link auth-trigger-btn" id="public-cta-login-btn">Sign In to Account <span>↗</span></button>
+            <button class="secondary-link auth-trigger-btn" id="public-cta-register-btn">Create Free Account ✦</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Authenticated Application Container (Visible only after successful login) -->
+    <div id="authenticated-app-container" style="display: none;">
+      <div class="app-shell" id="app-shell">
+        <!-- Sidebar Backdrop for Mobile Screens -->
+        <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+        <!-- Clean Sidebar Navigation -->
+        <aside class="app-sidebar" id="app-sidebar">
+          <div class="sidebar-header">
+            <a href="#dashboard-section" class="sidebar-brand">
+              <span class="sidebar-brand-icon">✈</span>
+              <span class="sidebar-brand-text">
+                <strong>SMART TRAVEL</strong>
+                <small>TRAVEL MANAGEMENT</small>
+              </span>
+            </a>
+            <button type="button" class="sidebar-collapse-btn" id="sidebar-collapse-btn" title="Toggle Sidebar" aria-label="Toggle Sidebar">
+              ◀
+            </button>
+          </div>
+
+          <nav class="sidebar-nav" id="sidebar-nav">
+            <div class="sidebar-section-title">MENU</div>
+
+            <a href="#dashboard-section" class="sidebar-item active" id="nav-side-dashboard" data-nav="dashboard">
+              <span class="sidebar-item-icon">📊</span>
+              <span class="sidebar-item-label">Dashboard</span>
+            </a>
+
+            <a href="#planner" class="sidebar-item" id="nav-side-planner" data-nav="planner">
+              <span class="sidebar-item-icon">🗺️</span>
+              <span class="sidebar-item-label">Plan a Trip</span>
+            </a>
+
+            <a href="#smart-finder-section" class="sidebar-item" id="nav-side-explore" data-nav="explore">
+              <span class="sidebar-item-icon">🧭</span>
+              <span class="sidebar-item-label">Explore Places</span>
+            </a>
+
+            <a href="#favourites-section" class="sidebar-item" id="nav-side-favourites" data-nav="favourites">
+              <span class="sidebar-item-icon">❤️</span>
+              <span class="sidebar-item-label">Favourite Destinations</span>
+            </a>
+
+            <a href="#tab-saved-trips" class="sidebar-item" id="nav-side-trips" data-nav="my-trips">
+              <span class="sidebar-item-icon">🗂️</span>
+              <span class="sidebar-item-label">My Trips</span>
+            </a>
+
+            <a href="#comparison-section" class="sidebar-item" id="nav-side-compare" data-nav="compare">
+              <span class="sidebar-item-icon">⚖️</span>
+              <span class="sidebar-item-label">Compare Destinations</span>
+            </a>
+
+            <a href="#checklist-section" class="sidebar-item" id="nav-side-checklist" data-nav="checklist">
+              <span class="sidebar-item-icon">🎒</span>
+              <span class="sidebar-item-label">Packing Checklist</span>
+            </a>
+
+            <a href="#chat-drawer" class="sidebar-item" id="nav-side-assistant" data-nav="assistant">
+              <span class="sidebar-item-icon">💬</span>
+              <span class="sidebar-item-label">AI Travel Assistant</span>
+              <span class="sidebar-badge-ai">AI</span>
+            </a>
+
+            <a href="#dashboard-budget-overview" class="sidebar-item" id="nav-side-budget" data-nav="budget">
+              <span class="sidebar-item-icon">💰</span>
+              <span class="sidebar-item-label">Budget Overview</span>
+            </a>
+
+            <div class="sidebar-section-title">ACCOUNT</div>
+
+            <a href="#dashboard-user-view" class="sidebar-item" id="nav-side-profile" data-nav="profile">
+              <span class="sidebar-item-icon">👤</span>
+              <span class="sidebar-item-label">Profile</span>
+            </a>
+
+            <button type="button" class="sidebar-item sidebar-logout-btn" id="nav-side-logout">
+              <span class="sidebar-item-icon">🚪</span>
+              <span class="sidebar-item-label">Logout</span>
+            </button>
+          </nav>
+
+          <div class="sidebar-footer">
+            <div class="sidebar-user-mini" id="sidebar-user-mini">
+              <div class="user-avatar-mini" id="sidebar-avatar">U</div>
+              <div class="sidebar-user-details">
+                <strong id="sidebar-user-name">Traveler</strong>
+                <small id="sidebar-user-email">Active Session</small>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="app-main-content" id="app-main-content">
+          <!-- Topbar Header -->
+          <header class="app-topbar" id="app-topbar">
+            <div class="topbar-left">
+              <button type="button" class="topbar-menu-btn" id="sidebar-mobile-toggle" aria-label="Toggle Navigation Menu">
+                ☰
+              </button>
+              <div class="topbar-search-box">
+                <span class="topbar-search-icon">🔍</span>
+                <input type="text" id="topbar-dest-search" placeholder="Search destination (e.g. Jaipur, Goa, Manali, Paris)..." autocomplete="off">
+                <div class="autocomplete-dropdown topbar-dropdown" id="topbar-search-dropdown"></div>
+              </div>
+            </div>
+
+            <div class="topbar-right">
+              <!-- Light/Dark Mode Switcher -->
+              <button type="button" class="theme-switch-btn" id="theme-toggle-btn" title="Toggle Light / Dark Mode" aria-label="Toggle Light / Dark Mode">
+                <span class="theme-switch-icon" id="theme-switch-icon">🌙</span>
+                <span class="theme-switch-text" id="theme-switch-text">Dark Mode</span>
+              </button>
+
+              <a href="#planner" class="topbar-create-btn" id="topbar-create-btn">
+                <span>+ Create New Trip</span>
+              </a>
+
+              <div class="topbar-user-pill" id="topbar-user-pill">
+                <span class="user-avatar-mini" id="topbar-avatar">U</span>
+                <span class="topbar-user-name" id="topbar-user-name">Traveler</span>
+              </div>
+            </div>
+          </header>
+
+          <!-- User Dashboard Section (Protected / Personalised) -->
+          <section class="dashboard-section" id="dashboard-section">
+            <div class="section-intro" style="display: none;">
+              <div class="eyebrow dark-eyebrow">YOUR TRAVEL HEADQUARTERS</div>
+              <h2>Personalized <span>Travel Dashboard.</span></h2>
+              <p id="dashboard-welcome-msg">Manage your saved itineraries, favourite destinations, and travel history.</p>
+            </div>
+
+            <!-- Logged-in Dashboard View -->
+            <div id="dashboard-user-view" class="dashboard-user-view" style="display: none;">
+              <!-- Personalised Welcome Banner -->
+              <div class="dash-welcome-card" id="dashboard-welcome-card">
+                <div class="dash-welcome-left">
+                  <div class="user-avatar" id="dashboard-avatar">U</div>
+                  <div class="dash-welcome-text">
+                    <div class="dash-welcome-tag">TRAVEL HEADQUARTERS</div>
+                    <h2 id="dashboard-user-name">Welcome Back, Traveler!</h2>
+                    <p id="dashboard-user-email">user@example.com · Active Session</p>
+                    <p class="dash-intro-text">
+                      Manage your saved trips, explore curated destinations, monitor your allocated travel budgets, and build custom journeys.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="dash-welcome-actions">
+                  <a href="#planner" class="btn-dash-primary" id="dash-btn-create-trip">
+                    <span>+ Create New Trip</span>
+                  </a>
+                  <button type="button" class="btn-dash-secondary" id="btn-dashboard-feedback">
+                    ⭐ Give Feedback
+                  </button>
+                  <button type="button" class="btn-dash-danger" id="btn-dashboard-logout">
+                    Logout
+                  </button>
+                </div>
+              </div>
+
+              <!-- Metric Stat Cards -->
+              <div class="dashboard-metrics-grid">
+                <div class="metric-card">
+                  <div class="metric-icon-wrap" style="background: #eff6ff; color: #2563eb;">🗺️</div>
+                  <div class="metric-info">
+                    <strong id="metric-saved-trips">0</strong>
+                    <small>Saved Travel Plans</small>
+                  </div>
+                </div>
+                <div class="metric-card">
+                  <div class="metric-icon-wrap" style="background: #fef2f2; color: #dc2626;">❤️</div>
+                  <div class="metric-info">
+                    <strong id="metric-fav-dests">0</strong>
+                    <small>Favourite Destinations</small>
+                  </div>
+                </div>
+                <div class="metric-card">
+                  <div class="metric-icon-wrap" style="background: #f0fdf4; color: #16a34a;">📅</div>
+                  <div class="metric-info">
+                    <strong id="metric-total-days">0</strong>
+                    <small>Days Planned</small>
+                  </div>
+                </div>
+                <div class="metric-card">
+                  <div class="metric-icon-wrap" style="background: #f8fafc; color: #0284c7;">💰</div>
+                  <div class="metric-info">
+                    <strong id="metric-total-budget">₹0</strong>
+                    <small>Total Budget Allocated</small>
+                  </div>
+                  <span id="metric-assistant-chats" style="display: none;">AI Ready</span>
+                </div>
+              </div>
+
+              <!-- Quick Access Feature Shortcuts -->
+              <div class="dash-quick-access-section">
+                <div class="dash-sub-heading">
+                  <h3>Quick Access</h3>
+                  <p>Fast shortcuts to key travel management features</p>
+                </div>
+                <div class="quick-access-grid">
+                  <a href="#planner" class="quick-access-card">
+                    <div class="qa-icon" style="background: #eff6ff; color: #2563eb;">✨</div>
+                    <div class="qa-content">
+                      <strong>Plan a Trip</strong>
+                      <small>Custom travel planner</small>
+                    </div>
+                  </a>
+                  <a href="#smart-finder-section" class="quick-access-card">
+                    <div class="qa-icon" style="background: #f0fdf4; color: #16a34a;">🧭</div>
+                    <div class="qa-content">
+                      <strong>Explore Places</strong>
+                      <small>Curated destinations &amp; filters</small>
+                    </div>
+                  </a>
+                  <a href="#comparison-section" class="quick-access-card">
+                    <div class="qa-icon" style="background: #fef3c7; color: #d97706;">⚖️</div>
+                    <div class="qa-content">
+                      <strong>Compare Places</strong>
+                      <small>Side-by-side trip analysis</small>
+                    </div>
+                  </a>
+                  <a href="#checklist-section" class="quick-access-card">
+                    <div class="qa-icon" style="background: #fdf2f8; color: #db2777;">🎒</div>
+                    <div class="qa-content">
+                      <strong>Packing Checklist</strong>
+                      <small>Weather-aware essentials</small>
+                    </div>
+                  </a>
+                  <button type="button" class="quick-access-card qa-button" id="qa-assistant-btn">
+                    <div class="qa-icon" style="background: #f5f3ff; color: #7c3aed;">💬</div>
+                    <div class="qa-content">
+                      <strong>AI Assistant</strong>
+                      <small>Live itinerary questions</small>
+                    </div>
+                  </button>
+                  <a href="#dashboard-budget-overview" class="quick-access-card">
+                    <div class="qa-icon" style="background: #e0f2fe; color: #0284c7;">📊</div>
+                    <div class="qa-content">
+                      <strong>Budget Summary</strong>
+                      <small>Planned expense stats</small>
+                    </div>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Destination Search Section -->
+              <div class="dash-search-section">
+                <div class="dash-search-card">
+                  <div class="dash-search-header">
+                    <div class="dash-search-icon">🔍</div>
+                    <div>
+                      <h3>Find Your Next Destination</h3>
+                      <p>Search popular travel destinations with tailored guides and highlights</p>
+                    </div>
+                  </div>
+                  <div class="dash-search-bar-wrap">
+                    <input type="text" id="dashboard-search-input" class="dash-search-input" placeholder="Where do you want to travel? (e.g. Jaipur, Goa, Manali, Kerala, Udaipur, Paris)..." autocomplete="off">
+                    <button type="button" class="btn-dash-primary" id="btn-dash-search">Search ↗</button>
+                    <div class="autocomplete-dropdown dash-search-dropdown" id="dash-search-autocomplete"></div>
+                  </div>
+                  <div class="dash-search-popular-tags" id="dash-popular-chips">
+                    <span>Popular Searches:</span>
+                    <button type="button" class="chip-dest-tag" data-dest="Jaipur">Jaipur</button>
+                    <button type="button" class="chip-dest-tag" data-dest="Goa">Goa</button>
+                    <button type="button" class="chip-dest-tag" data-dest="Manali">Manali</button>
+                    <button type="button" class="chip-dest-tag" data-dest="Kerala">Kerala</button>
+                    <button type="button" class="chip-dest-tag" data-dest="Udaipur">Udaipur</button>
+                    <button type="button" class="chip-dest-tag" data-dest="Paris">Paris</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Featured Destinations with Travel Photographs -->
+              <div class="dash-featured-section">
+                <div class="dash-section-header">
+                  <div>
+                    <div class="eyebrow-small">CURATED TRAVEL SELECTION</div>
+                    <h3>Featured Destinations</h3>
+                    <p>Handpicked destinations with verified local attraction guides and highlights</p>
+                  </div>
+                </div>
+
+                <div class="featured-destinations-grid" id="featured-destinations-grid">
+                  <!-- Rendered dynamically via app.js -->
+                </div>
+              </div>
+
+              <!-- Budget Overview Widget -->
+              <div class="dash-budget-widget-card" id="dashboard-budget-overview">
+                <div class="dash-section-header">
+                  <div>
+                    <div class="eyebrow-small">EXPENSE INSIGHTS</div>
+                    <h3>Travel Budget Overview</h3>
+                    <p>Aggregated financial overview across your saved itineraries</p>
+                  </div>
+                  <a href="#planner" class="btn-dash-subtle">+ Plan Budget Trip</a>
+                </div>
+
+                <div class="dash-budget-stats-grid">
+                  <div class="budget-stat-item">
+                    <small>TOTAL PLANNED BUDGET</small>
+                    <strong id="dash-budget-total">₹0</strong>
+                    <span>Sum of all saved blueprints</span>
+                  </div>
+                  <div class="budget-stat-item">
+                    <small>AVERAGE TRIP BUDGET</small>
+                    <strong id="dash-budget-avg">₹0</strong>
+                    <span>Per planned journey</span>
+                  </div>
+                  <div class="budget-stat-item">
+                    <small>AVERAGE DURATION</small>
+                    <strong id="dash-budget-days">0 Days</strong>
+                    <span>Average trip length</span>
+                  </div>
+                  <div class="budget-stat-item">
+                    <small>TOTAL JOURNEYS</small>
+                    <strong id="dash-budget-count">0 Trips</strong>
+                    <span>Saved in your profile</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Dashboard Tabs: Saved Trips, Favourites & Activity -->
+              <div class="dash-content-tabs-wrap">
+                <div class="dashboard-tabs">
+                  <button type="button" class="tab-btn active" data-tab="tab-saved-trips">My Saved Trips (<span id="saved-trips-badge">0</span>)</button>
+                  <button type="button" class="tab-btn" data-tab="tab-fav-destinations">My Favourites (<span id="fav-dest-badge">0</span>)</button>
+                  <button type="button" class="tab-btn" data-tab="tab-recent-activity">Recent Activity</button>
+                </div>
+
+                <!-- Tab 1: Saved Trips -->
+                <div class="tab-content active" id="tab-saved-trips">
+                  <div class="saved-trips-grid" id="saved-trips-grid">
+                    <div class="empty-state">
+                      <span class="empty-plane">📋</span>
+                      <h4>No saved trips yet.</h4>
+                      <p>Generate your first travel itinerary below and click "Save Trip to Account"!</p>
+                      <a href="#planner" class="btn-sm btn-primary">Start Planning Now</a>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Tab 2: Favourites -->
+                <div class="tab-content" id="tab-fav-destinations">
+                  <div class="favourites-grid" id="dashboard-favourites-grid">
+                    <div class="empty-state">
+                      <span class="empty-plane">❤️</span>
+                      <h4>No favourite destinations added yet.</h4>
+                      <p>Explore places below and click the heart icon to save your dream destinations!</p>
+                      <a href="#favourites-section" class="btn-sm btn-primary">Explore Destinations</a>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Tab 3: Recent Activity -->
+                <div class="tab-content" id="tab-recent-activity">
+                  <div class="activity-timeline" id="activity-timeline">
+                    <div class="timeline-item">
+                      <div class="timeline-dot"></div>
+                      <div class="timeline-content">
+                        <strong>Session Started</strong>
+                        <small>Logged in to Smart Travel Planner application.</small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Logged-out Prompt -->
+            <div id="dashboard-guest-view" class="dashboard-guest-card">
+              <div class="guest-card-content">
+                <span class="guest-icon">🔒</span>
+                <h3>Sign in to unlock your Personal Dashboard</h3>
+                <p>
+                  Create an account to save itineraries, download day-wise PDFs, bookmark favourite destinations, and track budget analytics across all your trips.
+                </p>
+                <button type="button" class="primary-link auth-trigger-btn" id="guest-login-btn">Sign In or Create Account <span>↗</span></button>
+              </div>
+            </div>
+          </section>
+
+    <!-- Main Itinerary Planner Section -->
+    <section class="planner-section" id="planner">
+      <div class="section-intro">
+        <div class="eyebrow dark-eyebrow">INTELLIGENT ITINERARY GENERATOR</div>
+        <h2>Build your <span>travel plan.</span></h2>
+        <p>Tell us a little about your trip. We'll construct a personalized day-by-day journey for you.</p>
+      </div>
+
+      <div class="planner-layout">
+        <!-- Form Panel -->
+        <aside class="form-panel">
+          <div class="form-heading">
+            <div class="form-icon">⌁</div>
+            <div>
+              <h3>Trip Preferences</h3>
+              <p>Enter your travel parameters and preferences</p>
+            </div>
+          </div>
+
+          <form id="trip-form">
+            <div class="field">
+              <label for="destination">Where do you want to go?</label>
+              <div class="input-with-autocomplete">
+                <input type="text" id="destination" name="destination" placeholder="e.g. Jaipur, Goa, Manali, Paris" required autocomplete="off">
+                <div class="autocomplete-dropdown" id="dest-autocomplete"></div>
+              </div>
+              <small>Search and select from top popular destinations worldwide.</small>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="days">Number of days</label>
+                <input type="number" id="days" name="days" min="1" max="30" value="3" required>
+              </div>
+
+              <div class="field">
+                <label for="budget">Total budget (₹)</label>
+                <input type="number" id="budget" name="budget" min="1000" placeholder="15000" value="15000" required>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="companions">Who is travelling?</label>
+              <select id="companions" name="companions">
+                <option value="Any">Not specified (General)</option>
+                <option value="Solo">Solo Traveler</option>
+                <option value="Couple" selected>Couple</option>
+                <option value="Family">Family (approx 4)</option>
+                <option value="Friends">Friends (approx 3)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="theme">What interests you most?</label>
+              <select id="theme" name="theme">
+                <option value="Any">A little bit of everything</option>
+                <option value="Adventure">Adventure &amp; outdoors</option>
+                <option value="Nature">Nature &amp; mountains</option>
+                <option value="Culture" selected>Culture &amp; heritage</option>
+                <option value="Food">Food &amp; local dining</option>
+                <option value="Beach">Beaches &amp; relaxation</option>
+                <option value="Shopping">Shopping &amp; city life</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="pace">Preferred travel pace</label>
+              <select id="pace" name="pace">
+                <option value="Balanced" selected>Balanced — comfortable sightseeing</option>
+                <option value="Relaxed">Relaxed — take it slow</option>
+                <option value="Fast">Packed — cover maximum spots</option>
+              </select>
+            </div>
+
+            <button type="submit" id="submit-button" class="generate-button">
+              <span>Generate my itinerary</span>
+              <span class="button-arrow">↗</span>
+            </button>
+
+            <p class="form-disclaimer">
+              <span>ⓘ</span> Estimated costs are in INR. Please verify local operating hours and bookings before travel.
+            </p>
+          </form>
+        </aside>
+
+        <!-- Results Area -->
+        <section class="results-area" aria-live="polite">
+          <div class="results-top">
+            <div>
+              <div class="eyebrow dark-eyebrow">CURATED TRAVEL BLUEPRINT</div>
+              <h2>Trip <span>itinerary.</span></h2>
+              <p class="results-subtitle" id="results-subtitle">Your trip schedule, map, and budget breakdown will appear here.</p>
+            </div>
+            <div class="status" id="status">Ready to plan</div>
+          </div>
+
+          <div class="results" id="results">
+            <div class="empty-state">
+              <div class="empty-illustration">
+                <span class="empty-plane">✈</span>
+                <span class="empty-spark spark-one">✦</span>
+                <span class="empty-spark spark-two">✧</span>
+              </div>
+              <h3>Your next adventure starts here.</h3>
+              <p>
+                Enter your destination, duration and budget above to generate a customized day-by-day travel plan.
+              </p>
+              <a href="#planner" class="empty-link">Enter trip details ↑</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Favourite Destinations Section (Dataset-First Recommendations) -->
+    <section class="favourites-section" id="favourites-section">
+      <div class="section-intro">
+        <div class="eyebrow dark-eyebrow">DESTINATION EXPLORER</div>
+        <h2>Favourite Destinations &amp; <span>Top Recommendations.</span></h2>
+        <p>Explore verified travel spots and popular getaways. Bookmark your favourites and plan your journey.</p>
+      </div>
+
+      <div class="destinations-toolbar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="dataset-dest-search" placeholder="Search destination (e.g. Jaipur, Manali, Goa, Paris)...">
+        </div>
+        <div class="filter-pills" id="dataset-dest-pills">
+          <button class="pill-btn active" data-filter="all">All Destinations</button>
+          <button class="pill-btn" data-filter="heritage">Heritage &amp; Culture</button>
+          <button class="pill-btn" data-filter="nature">Hills &amp; Nature</button>
+          <button class="pill-btn" data-filter="beach">Beaches</button>
+        </div>
+      </div>
+
+      <!-- Dataset Destinations Grid -->
+      <div class="dataset-dest-grid" id="dataset-dest-grid">
+        <!-- Rendered dynamically via app.js -->
+        <div class="empty-state">
+          <p>Loading curated destinations...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Smart Destination Recommendations ("Where Should I Travel?") -->
+    <section class="smart-finder-section" id="smart-finder-section">
+      <div class="section-intro">
+        <div class="eyebrow dark-eyebrow">DECISION ASSISTANT</div>
+        <h2>Don't know where to go? <span>Find your destination.</span></h2>
+        <p>Select your constraints and interests to discover top recommended destinations tailored to your travel style.</p>
+      </div>
+
+      <div class="smart-finder-card">
+        <form id="smart-finder-form" class="smart-finder-form">
+          <div class="form-row-3">
+            <div class="field">
+              <label for="sf-budget">Budget Limit (₹)</label>
+              <input type="number" id="sf-budget" value="20000" min="2000">
+            </div>
+            <div class="field">
+              <label for="sf-days">Duration (Days)</label>
+              <input type="number" id="sf-days" value="4" min="1" max="15">
+            </div>
+            <div class="field">
+              <label for="sf-theme">Primary Interest</label>
+              <select id="sf-theme">
+                <option value="Any">Any Experience</option>
+                <option value="Culture">Culture &amp; Heritage</option>
+                <option value="Nature">Nature &amp; Hills</option>
+                <option value="Beach">Beaches &amp; Coast</option>
+                <option value="Adventure">Adventure</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary" id="btn-smart-finder-submit">
+            <span>Discover Matching Destinations</span> <span>✦</span>
+          </button>
+        </form>
+
+        <div class="smart-finder-results" id="smart-finder-results">
+          <!-- Injected via app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Destination Comparison Section -->
+    <section class="comparison-section" id="comparison-section">
+      <div class="section-intro">
+        <div class="eyebrow dark-eyebrow">DESTINATION COMPARATOR</div>
+        <h2>Compare Two <span>Destinations.</span></h2>
+        <p>Evaluate two potential travel choices side-by-side to compare estimated budget, attraction counts, durations, and suitability.</p>
+      </div>
+
+      <div class="comparison-card">
+        <form id="compare-form" class="compare-form">
+          <div class="form-row-compare">
+            <div class="field">
+              <label for="comp-dest-a">Destination A</label>
+              <input type="text" id="comp-dest-a" value="Jaipur" placeholder="e.g. Jaipur">
+            </div>
+            <div class="compare-vs">VS</div>
+            <div class="field">
+              <label for="comp-dest-b">Destination B</label>
+              <input type="text" id="comp-dest-b" value="Udaipur" placeholder="e.g. Udaipur">
+            </div>
+            <div class="field">
+              <label for="comp-days">Days</label>
+              <input type="number" id="comp-days" value="3" min="1" max="15">
+            </div>
+            <div class="field">
+              <label for="comp-budget">Budget (₹)</label>
+              <input type="number" id="comp-budget" value="18000" min="1000">
+            </div>
+          </div>
+          <button type="submit" class="btn-primary" id="btn-compare-submit">Compare Destinations ⚖️</button>
+        </form>
+
+        <div class="comparison-output" id="comparison-output">
+          <!-- Injected via app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Packing Checklist Section -->
+    <section class="checklist-section" id="checklist-section">
+      <div class="section-intro">
+        <div class="eyebrow dark-eyebrow">PACKING ASSISTANT</div>
+        <h2>AI-Powered <span>Packing Checklist.</span></h2>
+        <p>Generate an organized, categorized checklist tailored to your destination, duration, weather, and travel style.</p>
+      </div>
+
+      <div class="checklist-card">
+        <form id="packing-form" class="packing-form">
+          <div class="form-row-3">
+            <div class="field">
+              <label for="pack-dest">Destination</label>
+              <input type="text" id="pack-dest" value="Goa" placeholder="e.g. Goa, Manali, Jaipur">
+            </div>
+            <div class="field">
+              <label for="pack-days">Trip Days</label>
+              <input type="number" id="pack-days" value="4" min="1" max="30">
+            </div>
+            <div class="field">
+              <label for="pack-season">Expected Weather</label>
+              <select id="pack-season">
+                <option value="Sunny & Warm">Sunny &amp; Warm</option>
+                <option value="Chilly / Mountain">Chilly / Mountain</option>
+                <option value="Pleasant">Pleasant / Mild</option>
+                <option value="Monsoon / Rainy">Monsoon / Rainy</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary" id="btn-pack-generate">Generate Checklist 🎒</button>
+        </form>
+
+        <!-- Interactive Checklist Container -->
+        <div id="checklist-container" class="checklist-container" style="display: none;">
+          <div class="checklist-header">
+            <div>
+              <h3 id="checklist-title">Packing Checklist for Goa (4 Days)</h3>
+              <p id="checklist-progress-text">0 of 0 items packed (0%)</p>
+            </div>
+            <div class="checklist-actions">
+              <button class="btn-sm btn-outline" id="btn-add-custom-item">+ Add Custom Item</button>
+              <button class="btn-sm btn-outline" id="btn-reset-checklist">Reset Checklist</button>
+              <button class="btn-sm btn-primary" onclick="window.print()">Print / Save</button>
+            </div>
+          </div>
+
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="checklist-progress-fill" style="width: 0%;"></div>
+          </div>
+
+          <div class="checklist-categories-grid" id="checklist-categories-grid">
+            <!-- Categories injected dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+        </div> <!-- /#app-main-content -->
+      </div> <!-- /#app-shell -->
+    </div> <!-- /#authenticated-app-container -->
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+      <div class="about-copy">
+        <div class="eyebrow dark-eyebrow">COLLEGE FINAL PHASE PROJECT</div>
+        <h2>Smart Travel Planner,<br><span>powered by AI &amp; Machine Learning.</span></h2>
+        <p>
+          This application was engineered as a comprehensive travel management system. It integrates a 10,000-record travel dataset from Hugging Face, MiniLM sentence transformers for semantic cosine matching, Groq Generative AI for real landmark enrichment, Leaflet for interactive mapping, Chart.js for budget analytics, and a secure user authentication &amp; MySQL database layer.
+        </p>
+        <div class="project-credits">
+          <strong>Key Technical Components:</strong>
+          <ul>
+            <li>Dataset: Hugging Face Triip 10K Travel Itineraries</li>
+            <li>ML Embeddings: sentence-transformers/all-MiniLM-L6-v2</li>
+            <li>Generative AI: Groq Cloud API</li>
+            <li>Database: MySQL &amp; SQLAlchemy ORM with User Data Isolation</li>
+            <li>Visualization: Leaflet.js (OpenStreetMap) &amp; Chart.js</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="technology-panel">
+        <h3>Architecture &amp; Tech Stack</h3>
+        <p>Full stack implementation details.</p>
+        <div class="tech-list">
+          <span>Python 3.14</span>
+          <span>Flask 3</span>
+          <span>SQLAlchemy</span>
+          <span>MySQL</span>
+          <span>Sentence Transformers</span>
+          <span>PyTorch</span>
+          <span>Groq AI</span>
+          <span>Leaflet.js</span>
+          <span>Chart.js</span>
+          <span>ReportLab PDF</span>
+          <span>Vanilla CSS</span>
+        </div>
+        <div class="tech-footer">
+          <span class="tech-dot"></span>
+          Smart Travel Planner Final Phase · Academic Project.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- AI Travel Assistant Floating Button & Drawer (Hidden until authenticated) -->
+  <button class="floating-chat-btn" id="open-chat-btn" title="Ask AI Travel Assistant" aria-label="Open AI Travel Assistant" style="display: none;">
+    <span class="chat-btn-icon">💬</span>
+    <span class="chat-btn-label">AI Assistant</span>
+  </button>
+
+  <div class="chat-drawer-overlay" id="chat-drawer-overlay"></div>
+  <aside class="chat-drawer" id="chat-drawer" aria-label="AI Travel Assistant Chat">
+    <div class="chat-drawer-header">
+      <div class="chat-header-info">
+        <span class="chat-header-icon">✦</span>
+        <div>
+          <h4>AI Travel Assistant</h4>
+          <small id="chat-trip-context-indicator">Ready to help with your trip</small>
+        </div>
+      </div>
+      <button class="chat-close-btn" id="close-chat-btn" aria-label="Close Chat">✕</button>
+    </div>
+
+    <!-- Quick Question Chips -->
+    <div class="chat-chips-row">
+      <button class="chip-btn" data-query="Suggest top attractions in Jaipur">Jaipur Attractions</button>
+      <button class="chip-btn" data-query="What should I pack for a 3-day beach trip?">Packing Advice</button>
+      <button class="chip-btn" data-query="How can I travel on a tight budget in Goa?">Budget Tips</button>
+      <button class="chip-btn" data-query="Famous local street foods to try">Local Food</button>
+    </div>
+
+    <!-- Messages Container -->
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-message assistant-message">
+        <div class="msg-avatar">✦</div>
+        <div class="msg-bubble">
+          Hello! I'm your AI Travel Assistant. Ask me anything about destinations, day-by-day sightseeing, packing essentials, or local food recommendations!
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat Input Area -->
+    <form class="chat-input-form" id="chat-input-form">
+      <input type="text" id="chat-input" placeholder="Ask about places, itineraries, or budget tips..." autocomplete="off" required>
+      <button type="submit" id="chat-send-btn" aria-label="Send Message">➤</button>
+    </form>
+  </aside>
+
+  <!-- User Authentication Modal (Login & Register) -->
+  <div class="modal-overlay" id="auth-modal-overlay">
+    <div class="modal-card auth-modal-card" id="auth-modal-card">
+      <button class="modal-close-btn" id="auth-modal-close" aria-label="Close Modal">✕</button>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login-btn">Sign In</button>
+        <button class="auth-tab" id="tab-register-btn">Create Account</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="auth-form active">
+        <div class="auth-form-header">
+          <h3>Welcome Back</h3>
+          <p>Sign in to access your saved trips and personalized dashboard</p>
+        </div>
+
+        <div id="login-error-alert" class="modal-alert alert-error" style="display: none;"></div>
+
+        <div class="field">
+          <label for="login-email">Email Address</label>
+          <input type="email" id="login-email" required placeholder="you@example.com">
+        </div>
+
+        <div class="field">
+          <label for="login-password">Password</label>
+          <div class="password-wrapper">
+            <input type="password" id="login-password" required placeholder="Enter your password">
+            <button type="button" class="pwd-toggle-btn" data-target="login-password" title="Show/Hide Password">👁</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary auth-submit-btn" id="login-submit-btn">
+          <span>Sign In to Dashboard</span> <span>↗</span>
+        </button>
+
+        <p class="auth-switch-text">
+          Don't have an account yet? <a href="#" id="switch-to-register">Register here</a>
+        </p>
+      </form>
+
+      <!-- Registration Form -->
+      <form id="register-form" class="auth-form">
+        <div class="auth-form-header">
+          <h3>Create an Account</h3>
+          <p>Join Smart Travel Planner to save itineraries and bookmarks</p>
+        </div>
+
+        <div id="register-error-alert" class="modal-alert alert-error" style="display: none;"></div>
+        <div id="register-success-alert" class="modal-alert alert-success" style="display: none;"></div>
+
+        <div class="field">
+          <label for="reg-fullname">Full Name</label>
+          <input type="text" id="reg-fullname" required placeholder="e.g. Sanjay Sharma">
+        </div>
+
+        <div class="field">
+          <label for="reg-email">Email Address</label>
+          <input type="email" id="reg-email" required placeholder="you@example.com">
+        </div>
+
+        <div class="field">
+          <label for="reg-password">Password</label>
+          <div class="password-wrapper">
+            <input type="password" id="reg-password" required placeholder="Create a strong password">
+            <button type="button" class="pwd-toggle-btn" data-target="reg-password" title="Show/Hide Password">👁</button>
+          </div>
+          <!-- Realtime Password Validation Rules -->
+          <ul class="pwd-criteria-list" id="pwd-criteria-list">
+            <li id="crit-len">Minimum 6 characters</li>
+            <li id="crit-upper">At least one uppercase letter (A-Z)</li>
+            <li id="crit-lower">At least one lowercase letter (a-z)</li>
+            <li id="crit-num">At least one numeric digit (0-9)</li>
+            <li id="crit-spec">At least one special character (!@#$%^&amp;*)</li>
+          </ul>
+        </div>
+
+        <div class="field">
+          <label for="reg-confirm-password">Confirm Password</label>
+          <div class="password-wrapper">
+            <input type="password" id="reg-confirm-password" required placeholder="Re-enter your password">
+            <button type="button" class="pwd-toggle-btn" data-target="reg-confirm-password" title="Show/Hide Password">👁</button>
+          </div>
+          <small id="pwd-match-hint" class="hint-text"></small>
+        </div>
+
+        <button type="submit" class="btn-primary auth-submit-btn" id="reg-submit-btn">
+          <span>Create Account</span> <span>↗</span>
+        </button>
+
+        <p class="auth-switch-text">
+          Already registered? <a href="#" id="switch-to-login">Sign In here</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Trip Modal -->
+  <div class="modal-overlay" id="edit-trip-modal-overlay">
+    <div class="modal-card edit-trip-modal-card">
+      <button class="modal-close-btn" id="edit-trip-modal-close">✕</button>
+      <div class="auth-form-header">
+        <h3>Edit Travel Plan</h3>
+        <p>Modify destination, days, budget or regenerate this itinerary</p>
+      </div>
+
+      <form id="edit-trip-form">
+        <input type="hidden" id="edit-trip-id">
+
+        <div class="field">
+          <label for="edit-dest">Destination</label>
+          <input type="text" id="edit-dest" required>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="edit-days">Duration (Days)</label>
+            <input type="number" id="edit-days" min="1" max="30" required>
+          </div>
+          <div class="field">
+            <label for="edit-budget">Budget (₹)</label>
+            <input type="number" id="edit-budget" min="1000" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="edit-companions">Companions</label>
+            <select id="edit-companions">
+              <option value="Solo">Solo</option>
+              <option value="Couple">Couple</option>
+              <option value="Family">Family</option>
+              <option value="Friends">Friends</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="edit-theme">Theme</label>
+            <select id="edit-theme">
+              <option value="Culture">Culture &amp; Heritage</option>
+              <option value="Nature">Nature &amp; Mountains</option>
+              <option value="Beach">Beaches</option>
+              <option value="Adventure">Adventure</option>
+              <option value="Food">Food &amp; Dining</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-checkbox">
+          <input type="checkbox" id="edit-regenerate" value="1">
+          <label for="edit-regenerate">Regenerate itinerary stops and budget using recommendation pipeline</label>
+        </div>
+
+        <div class="modal-actions-row">
+          <button type="submit" class="btn-primary" id="btn-save-edited-trip">Save Changes</button>
+          <button type="button" class="btn-outline" id="btn-cancel-edit-trip">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Feedback Modal -->
+  <div class="modal-overlay" id="feedback-modal-overlay">
+    <div class="modal-card feedback-modal-card">
+      <button class="modal-close-btn" id="feedback-modal-close">✕</button>
+      <div class="auth-form-header">
+        <h3>Rate Your Travel Experience</h3>
+        <p>Submit feedback and ratings to help improve future recommendations</p>
+      </div>
+
+      <form id="feedback-form">
+        <div class="field">
+          <label for="fb-destination">Destination (Optional)</label>
+          <input type="text" id="fb-destination" placeholder="e.g. Jaipur, Manali">
+        </div>
+
+        <div class="field">
+          <label>Your Rating (1 to 5 Stars)</label>
+          <div class="star-rating-select" id="star-rating-select">
+            <span class="star-rating-item" data-val="1">★</span>
+            <span class="star-rating-item" data-val="2">★</span>
+            <span class="star-rating-item" data-val="3">★</span>
+            <span class="star-rating-item" data-val="4">★</span>
+            <span class="star-rating-item active" data-val="5">★</span>
+          </div>
+          <input type="hidden" id="fb-rating" value="5">
+        </div>
+
+        <div class="field">
+          <label for="fb-review">Your Review &amp; Comments</label>
+          <textarea id="fb-review" rows="3" placeholder="Share your experience with this itinerary or destination..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary" id="btn-submit-feedback">Submit Feedback ⭐</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div>
+        <a href="#home" class="footer-brand">SMART TRAVEL PLANNER <span>USING AI &amp; ML</span></a>
+        <p>College Final Phase Implementation · Academic AI &amp; ML Travel Management Platform.</p>
+      </div>
+      <div class="footer-links" id="footer-links">
+        <a href="#home">Home</a>
+        <a href="#about">About Project</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Smart Travel Planner Using AI &amp; ML. All Rights Reserved.</p>
+      <a href="#home" class="back-top">Back to top ↑</a>
+    </div>
+  </footer>
+</body>
+
+</html>
